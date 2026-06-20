@@ -1,7 +1,7 @@
 from flask import Flask, render_template
 import socket
 app = Flask(__name__)
-HOST = "172.20.10.2"	## Ip del servidor
+HOST = "192.168.100.137"	## Ip del servidor
 PORT = 12345			## Puerto del servidor
 
 def leer_sensor():
@@ -21,12 +21,30 @@ def leer_sensor():
 
 @app.route('/')
 def index():
-    ejeY, ejeX = leer_sensor() #órden ejes.
+    ejeX, ejeY = leer_sensor() #órden ejes.
     return render_template(
         'index.html',
         ejeX=ejeX,
         ejeY=ejeY
     )
+
+@app.route('/vista2')
+def vista2():
+    ejeX, ejeY = leer_sensor()
+    return render_template(
+          'vista2.html',
+          ejeX=ejeX,
+          ejeY=ejeY
+         )
+
+@app.route('/vista3')
+def vista3():
+    ejeX, ejeY = leer_sensor()
+    return render_template(
+            'vista3.html',
+            ejeX=ejeX,
+            ejeY=ejeY
+           )
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
  

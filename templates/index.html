@@ -1,65 +1,169 @@
 <!DOCTYPE html>
 <html>
-
 <head>
- <meta http-equiv="refresh" content="2"></meta>
+<meta http-equiv="refresh" content="2">
+
 <style>
-	#tabla{border-collapse:collapse;
-		}
-	#q1,#q2,#q3,#q4{	/*Varios id con mismas características*/
-		width:100px;
-		height:100px;
-		border:1px solid black;
-		text-align:center;
-		}
-	#q1{background-color:	/*Cuadrante 1*/
-		{% if ejeX > 0 and ejeY > 0 %}
-			lightblue;
-		{% else %}
-			gray;
-		{% endif %}
-		}
-	#q2{background-color:	/*Cuadrante 2*/
-		{% if ejeX > 0 and ejeY < 0 %}
-			lightblue;
-		{% else %}
-			gray;
-		{% endif %}
-		}
-	#q3{background-color:	/*Cuadrante 3*/
-		{% if ejeX < 0 and ejeY > 0 %}
-			lightblue;
-		{% else %}
-			gray;
-		{% endif %}
-		}
-	#q4{background-color:	/*Cuadrante 4*/
-		{% if ejeX < 0 and ejeY < 0 %}
-			lightblue;
-		{% else %}
-			gray;
-		{% endif %}
-		}
+#hoja{
+    background: linear-gradient(135deg, #0f766e, #14b8a6, #5eead4);
+    font-family: Arial;
+    text-align:center;
+}
+
+#titulo{
+    color:white;
+    font-size:38px;
+}
+
+#subtitulo{
+    color:#ecfeff;
+    font-size:20px;
+}
+
+#nombre{
+    font-size:18px;
+    color:white;
+    font-weight:bold;
+}
+
+#panel{
+    background:white;
+    width:560px;
+    margin:auto;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:3px 3px 15px gray;
+}
+
+#valorx{
+    color:#2563eb;
+    font-size:24px;
+    font-weight:bold;
+}
+
+#valory{
+    color:#dc2626;
+    font-size:24px;
+    font-weight:bold;
+}
+
+#cuadrante{
+    font-size:24px;
+    color:#0f172a;
+}
+
+#explicacion{
+    font-size:17px;
+}
+
+#cuadro{
+    width:320px;
+    height:320px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:160px 160px;
+    grid-template-rows:160px 160px;
+    border:3px solid black;
+}
+
+#q1, #q2, #q3, #q4{
+    border:2px solid black;
+    font-size:35px;
+    font-weight:bold;
+    padding-top:55px;
+}
+
+/* Q1 MORADO */
+#q1{
+    background-color:#8b5cf6;
+    {% if ejeX > 0 and ejeY > 0 %}
+    color:white;
+    box-shadow:0px 0px 30px #8b5cf6;
+    transform:scale(1.05);
+    {% endif %}
+}
+
+/* Q2 NARANJO */
+#q2{
+    background-color:#f97316;
+    {% if ejeX < 0 and ejeY > 0 %}
+    color:white;
+    box-shadow:0px 0px 30px #f97316;
+    transform:scale(1.05);
+    {% endif %}
+}
+
+/* Q3 CELESTE */
+#q3{
+    background-color:#06b6d4;
+    {% if ejeX < 0 and ejeY < 0 %}
+    color:white;
+    box-shadow:0px 0px 30px #06b6d4;
+    transform:scale(1.05);
+    {% endif %}
+}
+
+/* Q4 ROSADO */
+#q4{
+    background-color:#ec4899;
+    {% if ejeX > 0 and ejeY < 0 %}
+    color:white;
+    box-shadow:0px 0px 30px #ec4899;
+    transform:scale(1.05);
+    {% endif %}
+}
 </style>
-
 </head>
-<body>
 
-<h1>Posición XY</h1>
+<body id="hoja">
+	
+<div id="menu">
+<a href="/">Vista Principal</a> |
+<a href="/vista2">Vista 2</a> |
+<a href="/vista3">Vista 3</a>
+</div>
 
-<p>X = {{ ejeX }}</p>
-<p>Y = {{ ejeY }}</p>
+<h1 id="titulo">Control de Posición XY</h1>
 
-<table id="tabla">
-<tr id="cuadros">
-    <td id="q1">Q1</td>
-    <td id="q2">Q2</td>
-</tr>
-<tr>
-    <td id="q3">Q3</td>
-    <td id="q4">Q4</td>
-</tr>
-</table>
+<p id="subtitulo">Evaluación 4.2 - Desarrollo de Software para Hardware</p>
+
+<p id="nombre">Alumno: Matias Huaiqui</p>
+
+<div id="panel">
+
+<h2>Lectura de datos aleatorios</h2>
+
+<p id="valorx">Eje X: {{ ejeX }}</p>
+<p id="valory">Eje Y: {{ ejeY }}</p>
+
+<h3 id="cuadrante">
+Cuadrante activo:
+{% if ejeX > 0 and ejeY > 0 %}
+Q1
+{% elif ejeX < 0 and ejeY > 0 %}
+Q2
+{% elif ejeX < 0 and ejeY < 0 %}
+Q3
+{% elif ejeX > 0 and ejeY < 0 %}
+Q4
+{% else %}
+Centro
+{% endif %}
+</h3>
+
+<p id="explicacion">
+La aplicación genera valores aleatorios para X e Y.
+Según los valores obtenidos, se ilumina el cuadrante correspondiente.
+</p>
+
+<div id="cuadro">
+    <div id="q1">Q1</div>
+    <div id="q2">Q2</div>
+    <div id="q3">Q3</div>
+    <div id="q4">Q4</div>
+</div>
+
+</div>
 
 </body>
 </html>

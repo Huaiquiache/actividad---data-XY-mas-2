@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="refresh" content="2">
+
+<style>
+#hoja{
+    background: linear-gradient(135deg,#1e293b,#334155);
+    text-align:center;
+    font-family:Arial;
+    color:white;
+}
+
+#panel{
+    background:white;
+    color:black;
+    width:700px;
+    margin:auto;
+    padding:20px;
+    border-radius:15px;
+}
+
+#menu{
+    margin:20px;
+    font-size:20px;
+}
+
+a{
+    color:#facc15;
+    text-decoration:none;
+}
+
+.barra{
+    width:500px;
+    height:30px;
+    background:#d1d5db;
+    margin:auto;
+    border-radius:10px;
+    position:relative;
+}
+
+.punto{
+    width:25px;
+    height:25px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+    top:2px;
+}
+</style>
+</head>
+
+<body id="hoja">
+
+<div id="menu">
+<a href="/">Vista Principal</a> |
+<a href="/vista2">Vista 2</a> |
+<a href="/vista3">Vista 3</a>
+</div>
+
+<div id="panel">
+
+<h1>Visualización por Barras</h1>
+
+<h2>X = {{ ejeX }}</h2>
+
+<div class="barra">
+<div class="punto"
+style="left:{{ ((ejeX+10)/20)*475 }}px;">
+</div>
+</div>
+
+<br><br>
+
+<h2>Y = {{ ejeY }}</h2>
+
+<div class="barra">
+<div class="punto"
+style="left:{{ ((ejeY+10)/20)*475 }}px;">
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
